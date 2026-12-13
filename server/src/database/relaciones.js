@@ -1,15 +1,8 @@
-const Auto = require("../autos/auto.model");
-const Conductor = require("../conductores/conductor.model");
-const Garaje = require("../garaje/garaje.model");
-const ConductorGaraje = require("./ConductorGaraje");
+const Concierto = require("../conciertos/concierto.model");
+const Estadio = require("../estadios/estadio.model");
+const ConciertoEstadio = require("./ConciertoEstadio");
 
-Conductor.hasMany(Auto, { foreignKey: "idConductor", onDelete: "CASCADE" });
-Auto.belongsTo(Conductor, { foreignKey: "idConductor" });
+Concierto.belongsToMany(Estadio, { through: ConciertoEstadio, foreignKey: "idConcierto", otherKey: "idEstadio", onDelete: "CASCADE" });
+Estadio.belongsToMany(Concierto, { through: ConciertoEstadio, foreignKey: "idEstadio", otherKey: "idConcierto", onDelete: "CASCADE" });
 
-Garaje.hasMany(Auto, { foreignKey: "idGaraje" });
-Auto.belongsTo(Garaje, { foreignKey: "idGaraje", onDelete: "SET NULL" });
-
-Conductor.belongsToMany(Garaje, { through: ConductorGaraje });
-Garaje.belongsToMany(Conductor, { through: ConductorGaraje });
-
-module.exports = { Auto, Conductor, Garaje, ConductorGaraje };
+module.exports = { Concierto, Estadio, ConciertoEstadio };
